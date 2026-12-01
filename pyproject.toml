@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyst-agent"
+version = "0.1.0"
+description = "Data analyst agent: profiling, data dictionary, sandboxed SQL/pandas, chart explanations"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0", "duckdb>=1.0", "pyarrow>=14", "openpyxl>=3.1",
+  "charset-normalizer>=3.0", "matplotlib>=3.7", "requests>=2.31",
+]
+
+[project.scripts]
+analyst-agent = "analyst_agent.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore:Glyph .* missing from font:UserWarning"]
